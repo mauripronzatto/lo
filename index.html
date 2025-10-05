@@ -1,0 +1,61 @@
+<html>
+
+<head>
+
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ejercicio 01 - ¿Es igual a 100?</title>
+
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card" role="region" aria-label="Ejercicio comprobar valor">
+    <h2> Ejercicio 01: ¿Es igual a 100?</h2>
+
+    <div class="instrucciones">
+      <h3> Instrucciones</h3>
+      <p>Comprobaremos una variable llamada <strong>valor</strong>. Si el valor es exactamente <strong>100</strong>, se mostrará un mensaje de felicitación.</p>
+    </div>
+
+  
+    <div class="resultado" id="mensaje" aria-live="polite">Haz clic en "Ejecutar" para comprobar.</div>
+
+  
+    <button id="btnEjecutar" class="btn" type="button">¡Ejecutar Ejercicio!</button>
+
+    <footer>Curso de JavaScript · Enseñanza Media | Ejercicio 01 - If</footer>
+  </div>
+
+
+  <script>
+    function verificarValor() {
+      let valor = 90; 
+      let mensaje = document.getElementById('mensaje');
+
+      
+      mensaje.classList.remove('mensaje-correcto', 'mensaje-incorrecto');
+
+      if (valor === 100) {
+        mensaje.classList.add('mensaje-correcto');
+        mensaje.innerHTML = ' <strong>Correcto:</strong> El valor es exactamente 100.';
+        console.log('verificarValor(): valor = ' + valor + ' → CORRECTO');
+      } else {
+        mensaje.classList.add('mensaje-incorrecto');
+        mensaje.innerHTML = ' <strong>Incorrecto:</strong> El valor NO es 100.';
+        console.log('verificarValor(): valor = ' + valor + ' → INCORRECTO');
+      }
+    }
+
+
+    let btnEjecutar = document.getElementById('btnEjecutar');
+    btnEjecutar.onclick = verificarValor;
+
+ 
+
+
+ 
+    console.log('Script cargado: botón #btnEjecutar enlazado y función verificarValor lista.');
+  </script>
+</body>
+</html>
